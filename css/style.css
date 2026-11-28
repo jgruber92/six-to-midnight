@@ -928,3 +928,5 @@ html{scroll-padding-top:0}
 .nf p:not(.label){color:var(--muted);max-width:40ch;margin:0 auto}
 .nf .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .nf .row .btn{flex:1 1 200px;max-width:260px}
+/* Home "See us live" with no quote column: keep the clip and heading together in the middle */
+@media(min-width:760px){.proof-grid.solo{grid-template-columns:290px auto;justify-content:center;column-gap:56px;max-width:760px}.proof-grid.solo .proof-body{margin-top:-8px}}
