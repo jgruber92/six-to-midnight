@@ -58,17 +58,22 @@
   function loadGigs() {
     var saved = SHEET || C.gigs || [];
     var src = C.gigsCsvUrl && window.SheetGigs
-      ? fetch(C.gigsCsvUrl, { cache: "no-store" })
+      ? Promise.race([
+          fetch(C.gigsCsvUrl, { cache: "no-store" }),
+          new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, 6000); })
+        ])
           .then(function (r) { if (!r.ok) throw r; return r.text(); })
           .then(function (t) { var res = window.SheetGigs.sheetToGigs(t); return res.gigs.length || !saved.length ? res.gigs : saved; })
           .catch(function () { return saved; })
       : Promise.resolve(C.gigsCsvUrl ? saved : C.gigs || []);
-    return src.then(function (gigs) {
-      var today = new Date(); today.setHours(0, 0, 0, 0);
-      return gigs.map(function (g) { return Object.assign({}, g, { d: toDate(g.date) }); })
-        .filter(function (g) { return g.d && g.d >= today; })
-        .sort(function (a, b) { return a.d - b.d; });
-    });
+    return src.then(upcoming);
+  }
+  // Keep future shows only, soonest first.
+  function upcoming(gigs) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    return gigs.map(function (g) { return Object.assign({}, g, { d: toDate(g.date) }); })
+      .filter(function (g) { return g.d && g.d >= today; })
+      .sort(function (a, b) { return a.d - b.d; });
   }
 
   // ---------- "Add to calendar" for a gig in config ----------
@@ -553,6 +558,12 @@
       var when = f.date.value ? niceDate(f.date.value) : (f.flexible && f.flexible.checked ? "flexible dates" : "date TBD");
       if (!EMAIL_RE.test(f.email.value.trim())) { say("That email doesn't look right. Mind checking it?", true); f.email.focus(); return; }
       var data = new FormData(form);
+      // Optional phone: the bookings Sheet has no phone column, so it rides along at the end of the message.
+      var phone = f.phone ? f.phone.value.trim() : "";
+      if (phone) data.set("message", ((data.get("message") || "") + "\n\nPhone: " + phone).trim());
+      data.delete("phone");
+      var labels = { name: "Name", email: "Email", venue: "Venue or event", town: "Town", date: "Date", flexible: "Dates are flexible", type: "Type of gig", message: "Anything else" };
+      var mailBody = function () { return Object.keys(labels).map(function (k) { return labels[k] + ": " + (data.get(k) || ""); }).join("\n"); };
       if (C.bookingFormAction) {
         data.append("_subject", "Booking inquiry: " + when);
         btn.disabled = true; say("Sending...");
@@ -561,13 +572,16 @@
             if (!r.ok) throw new Error(r.status);
             form.reset(); say("Thanks, we got it. We'll check our calendar and email you back.");
           })
-          .catch(function () { say("That didn't go through. Try again, or email us at " + mailLink + ".", true); })
+          .catch(function () {
+            // The Sheet didn't take it: hand the visitor a pre-filled email so the inquiry isn't lost.
+            say("That didn't go through on our end, so we're opening your email app with your details filled in. Just hit send.<br>Nothing opened? Email us at " + mailLink + ".", true);
+            location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Booking inquiry: " + when) + "&body=" + encodeURIComponent(mailBody());
+          })
           .then(function () { btn.disabled = false; });
         return;
       }
       // No endpoint yet: open a prefilled email to the band inbox.
-      var labels = { name: "Name", email: "Email", venue: "Venue or event", town: "Town", date: "Date", flexible: "Dates are flexible", type: "Type of gig", message: "Anything else" };
-      var body = Object.keys(labels).map(function (k) { return labels[k] + ": " + (data.get(k) || ""); }).join("\n");
+      var body = mailBody();
       say("Opening your email app with your details filled in. Just hit send.<br>Nothing opened? Email us at " + mailLink + ".");
       location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Booking inquiry: " + when) + "&body=" + encodeURIComponent(body);
     });
@@ -584,6 +598,8 @@
     var id = location.hash.slice(1), el = id && document.getElementById(id);
     if (el && !userScrolled) el.scrollIntoView({ behavior: "instant", block: "start" });
   };
+  // Show the nightly saved copy right away so the next-show card is never blank, then refresh from the live Sheet.
+  if (C.gigsCsvUrl && SHEET && SHEET.length) { try { renderGigs(upcoming(SHEET)); } catch (e) {} }
   loadGigs().then(renderGigs).then(rejump);
   if (location.hash) {
     window.addEventListener("load", rejump);

@@ -180,8 +180,8 @@ window.STM = {
   //          title: "Live at Brother's Tavern, Milford", label: "Six to Midnight highlight video, Brother's Tavern", wide: true },
   clips: [
     // title = caption shown under the clip; label = what screen readers hear.
-    { src: "media/freeplay-arcade-full-band.mp4", poster: "img/video/freeplay-arcade-full-band.jpg", title: "Full band at Free Play Arcade", label: "Six to Midnight live at Free Play Arcade, full band", tall: true },
-    { src: "media/freeplay-arcade-brandon.mp4", poster: "img/video/freeplay-arcade-brandon.jpg", title: "Up front at Free Play Arcade", label: "Brandon Ekvall singing live at Free Play Arcade", tall: true },
+    { src: "media/freeplay-arcade-full-band.mp4", poster: "img/video/freeplay-arcade-full-band.jpg", title: "Full band at Freeplay Bar Arcade", label: "Six to Midnight live at Freeplay Bar Arcade, full band", tall: true },
+    { src: "media/freeplay-arcade-brandon.mp4", poster: "img/video/freeplay-arcade-brandon.jpg", title: "Up front at Freeplay Bar Arcade", label: "Brandon Ekvall singing live at Freeplay Bar Arcade", tall: true },
   ],
   // Instagram reels. Not shown on the site anymore (Watch has one "More on Instagram" link); kept for reference.
   reels: [
