@@ -558,11 +558,8 @@
       var when = f.date.value ? niceDate(f.date.value) : (f.flexible && f.flexible.checked ? "flexible dates" : "date TBD");
       if (!EMAIL_RE.test(f.email.value.trim())) { say("That email doesn't look right. Mind checking it?", true); f.email.focus(); return; }
       var data = new FormData(form);
-      // Optional phone: the bookings Sheet has no phone column, so it rides along at the end of the message.
-      var phone = f.phone ? f.phone.value.trim() : "";
-      if (phone) data.set("message", ((data.get("message") || "") + "\n\nPhone: " + phone).trim());
-      data.delete("phone");
-      var labels = { name: "Name", email: "Email", venue: "Venue or event", town: "Town", date: "Date", flexible: "Dates are flexible", type: "Type of gig", message: "Anything else" };
+      // Optional phone goes to its own "Phone" column in the Bookings tab (added to the Apps Script 2026-11-28).
+      var labels = { name: "Name", email: "Email", phone: "Phone", venue: "Venue or event", town: "Town", date: "Date", flexible: "Dates are flexible", type: "Type of gig", message: "Anything else" };
       var mailBody = function () { return Object.keys(labels).map(function (k) { return labels[k] + ": " + (data.get(k) || ""); }).join("\n"); };
       if (C.bookingFormAction) {
         data.append("_subject", "Booking inquiry: " + when);
