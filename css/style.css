@@ -913,3 +913,18 @@ html{scroll-padding-top:0}
 .photo-credit{margin:12px 0 0;text-align:center;color:var(--muted);font-size:.85rem;opacity:.85}
 .hero .hero-credit{top:auto;bottom:68px}
 @media(min-width:900px){.hero .hero-credit{bottom:74px;right:20px}}
+
+/* ---------- safe audit fixes (2026-11-28) ---------- */
+/* Home hero kicker: on very small phones drop the side rules and tighten tracking so "Central Mass" stays on one line */
+@media(max-width:359px){.hero.r3 .ruled{letter-spacing:.16em;gap:0}.hero.r3 .ruled::before,.hero.r3 .ruled::after{display:none}}
+/* Home: both path cards keep their main button on the bottom edge so the cards look even side by side */
+@media(min-width:760px){.door > .btn{margin-top:auto}}
+/* Shows: Instagram and Facebook follow buttons the same width */
+.news .follow .btn{flex:1 1 240px;max-width:300px}
+/* 404 page */
+.nf{padding:72px 0 88px;text-align:center}
+.nf h1{font-size:clamp(3.4rem,16vw,7rem);line-height:.9;margin:14px 0 12px}
+.nf h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf p:not(.label){color:var(--muted);max-width:40ch;margin:0 auto}
+.nf .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.nf .row .btn{flex:1 1 200px;max-width:260px}
