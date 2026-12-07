@@ -10,7 +10,7 @@ const { C, root, pad2, gigs } = require("./gigs-lib");
 
 const SITE = (C.siteUrl || "https://sixtomidnightlive.com/").replace(/\/?$/, "/");
 const TZ = C.timeZone || "America/New_York";
-const PAGES = ["", "shows/", "book/", "songs/", "watch/", "about/", "request/", "suggest/", "press-kit/"];
+const PAGES = ["", "shows/", "book/", "songs/", "watch/", "about/", "request/", "suggest/", "press-kit/", "promo/"];
 const today = new Date();
 const isoDay = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
 

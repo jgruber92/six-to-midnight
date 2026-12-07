@@ -1,6 +1,6 @@
 // Built by scripts/sync_gigs.js from the band's Google Sheet. Don't edit by hand.
 window.STM_SHEET = {
- "synced": "2026-11-26T00:06:47.145Z",
+ "synced": "2026-12-07T18:51:50.427Z",
  "gigs": [
   {
    "date": "2027-02-20",
@@ -23,6 +23,18 @@ window.STM_SHEET = {
    "venueUrl": "https://freeplaybar.com/worcester",
    "venueSameAs": [
     "https://www.instagram.com/freeplaywoo"
+   ],
+   "cover": 0
+  },
+  {
+   "date": "2027-07-31",
+   "venue": "Pinz",
+   "town": "Milford, MA",
+   "time": "8-11pm",
+   "link": "",
+   "venueUrl": "https://www.pinzbowl.com",
+   "venueSameAs": [
+    "https://www.instagram.com/pinzmilford"
    ],
    "cover": 0
   }
