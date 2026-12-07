@@ -3,10 +3,10 @@ VERSION:2.0
 PRODID:-//Six to Midnight//Site//EN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:stm-20270611-freeplay-arcade@six-to-midnight
-DTSTAMP:20261207T185100Z
-DTSTART:20270611T200000
-DTEND:20270611T230000
+UID:stm-20270716-freeplay-arcade@six-to-midnight
+DTSTAMP:20261207T215600Z
+DTSTART:20270716T200000
+DTEND:20270716T230000
 SUMMARY:Six to Midnight live at Freeplay Arcade
 LOCATION:Freeplay Arcade\, Worcester\, MA
 DESCRIPTION:90s and 2000s rock\, 8 to 11pm. Shows: https://sixtomidnightliv

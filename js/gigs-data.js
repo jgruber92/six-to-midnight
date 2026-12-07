@@ -1,6 +1,6 @@
 // Built by scripts/sync_gigs.js from the band's Google Sheet. Don't edit by hand.
 window.STM_SHEET = {
- "synced": "2026-12-07T18:51:50.427Z",
+ "synced": "2026-12-07T21:56:13.191Z",
  "gigs": [
   {
    "date": "2027-02-20",
@@ -15,7 +15,7 @@ window.STM_SHEET = {
    "cover": 0
   },
   {
-   "date": "2027-06-11",
+   "date": "2027-07-16",
    "venue": "Freeplay Arcade",
    "town": "Worcester, MA",
    "time": "8-11pm",
